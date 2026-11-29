@@ -145,7 +145,7 @@ function App() {
   }
 
   return (
-    <div>
+    <div className="app">
       <h1>Reorder Point Calculator</h1>
       <button onClick={handleResetSample}>Reset to sample data</button>
       <SummaryCards products={products} />
