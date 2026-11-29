@@ -106,6 +106,19 @@ function App() {
     setEditingProduct(null);
   }
 
+  function handleResetSample() {
+    const confirmed = window.confirm(
+      "Are you sure you want to reset to the sample products? This will delete all your current products.",
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setProducts(sampleProducts);
+    setEditingProduct(null);
+  }
+
   const visibleProducts = products.filter((product) => {
     return statusFilter === "All" ? true : getStatus(product) === statusFilter;
   });
@@ -134,6 +147,7 @@ function App() {
   return (
     <div>
       <h1>Reorder Point Calculator</h1>
+      <button onClick={handleResetSample}>Reset to sample data</button>
       <SummaryCards products={products} />
       <ProductForm
         products={products}
