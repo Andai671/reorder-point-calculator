@@ -157,20 +157,23 @@ function App() {
         onUpdateProduct={handleUpdateProduct}
         onCancelEdit={handleCancelEdit}
       />
-      {STATUS_FILTERS.map((filter) => (
-        <button
-          key={filter}
-          onClick={() => setStatusFilter(filter)}
-          disabled={statusFilter === filter}
-        >
-          {filter}
-        </button>
-      ))}
-      <input
-        placeholder="Search SKU or name"
-        value={searchText}
-        onChange={(e) => setSearchText(e.target.value)}
-      />
+      <div className="toolbar">
+        {STATUS_FILTERS.map((filter) => (
+          <button
+            key={filter}
+            onClick={() => setStatusFilter(filter)}
+            disabled={statusFilter === filter}
+          >
+            {filter}
+          </button>
+        ))}
+        <input
+          placeholder="Search SKU or name"
+          className="search"
+          value={searchText}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
+      </div>
       {emptyMessage ? (
         <p>{emptyMessage}</p>
       ) : (
