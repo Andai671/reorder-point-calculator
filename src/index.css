@@ -10,8 +10,11 @@
   --color-bg: #f5f6f8;
   --color-surface: #ffffff;
   --color-text: #1f2937;
-  --color-border: #e5e7eb;
   --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-error: #dc3545;
 }
 
 body {

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./ProductForm.css";
 
 const emptyForm = {
   sku: "",
@@ -67,7 +68,7 @@ function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="product-form">
       <label>
         SKU:
         <input
@@ -132,14 +133,16 @@ function ProductForm({
         />
       </label>
       {error && <p className="error">{error}</p>}
-      <button type="submit">
-        {editingProduct === null ? "Add Product" : "Save Changes"}
-      </button>
-      {editingProduct && (
-        <button type="button" onClick={onCancelEdit}>
-          Cancel
+      <div className="form-actions">
+        <button className="btn-primary" type="submit">
+          {editingProduct === null ? "Add Product" : "Save Changes"}
         </button>
-      )}
+        {editingProduct && (
+          <button type="button" onClick={onCancelEdit}>
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }

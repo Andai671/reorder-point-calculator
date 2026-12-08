@@ -39,11 +39,11 @@
 }
 
 .toolbar button:disabled {
-  cursor: default;
-  background-color: #2563eb;
-  border-color: var(--color-text);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
   color: #ffffff;
   opacity: 1;
+  cursor: default;
 }
 
 .toolbar button:hover:not(:disabled) {
